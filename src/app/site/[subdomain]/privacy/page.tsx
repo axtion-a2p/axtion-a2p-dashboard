@@ -1,11 +1,14 @@
 import { requireSiteSubAccount } from "../data";
 import { siteProfile } from "@/lib/siteProfiles";
 
-// "How we use your information" wording for sites without a lead-gen profile whose
-// registered campaign is marketing, so the policy matches what the campaign describes.
-const PRIVACY_USE_OVERRIDES: Record<string, string> = {
-  deancapitalllc:
-    "We use your mobile number to send you marketing and promotional SMS messages you've agreed to receive from us, including offers and updates about our products and services.",
+// Wording for sites without a lead-gen profile whose registered campaign is marketing, so
+// the policy matches what the campaign describes and what the sign-up form collects.
+const PRIVACY_OVERRIDES: Record<string, { collect: string; use: string }> = {
+  deancapitalllc: {
+    collect:
+      "When you submit our sign-up form, we collect your name, email address, and mobile phone number. We may also collect information you share with us in the course of using our services.",
+    use: "We use your mobile number to send you marketing and promotional SMS messages you've agreed to receive from us, including offers and updates about our products and services.",
+  },
 };
 
 export default async function PrivacyPage({ params }: PageProps<"/site/[subdomain]/privacy">) {
@@ -30,7 +33,8 @@ export default async function PrivacyPage({ params }: PageProps<"/site/[subdomai
         <p>
           {profile
             ? `When you submit our form to request ${profile.offering}, we collect your name, email address, and mobile phone number. We may also collect information you share with us when we follow up with you.`
-            : "When you opt in to receive text messages, we collect your name and mobile phone number. We may also collect information you share with us in the course of using our services."}
+            : (PRIVACY_OVERRIDES[subdomain]?.collect ??
+              "When you opt in to receive text messages, we collect your name and mobile phone number. We may also collect information you share with us in the course of using our services.")}
         </p>
 
         <h2 className="text-lg font-medium text-slate-900">How we use your information</h2>
@@ -38,7 +42,7 @@ export default async function PrivacyPage({ params }: PageProps<"/site/[subdomai
           {profile
             ? (profile.copy?.privacyUse ??
               `We use your contact details to respond to your request and to follow up with ${profile.offering}. If you separately agree to receive text messages, we use your mobile number to send you marketing and promotional SMS messages about ${profile.smsTopic}. Submitting the form does not require you to agree to text messages.`)
-            : (PRIVACY_USE_OVERRIDES[subdomain] ??
+            : (PRIVACY_OVERRIDES[subdomain]?.use ??
               "We use your phone number to send you SMS messages related to your account and our services, such as account notifications, updates, and other communications you've opted in to receive.")}
         </p>
 
