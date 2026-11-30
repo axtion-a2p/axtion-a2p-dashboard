@@ -1,6 +1,13 @@
 import { requireSiteSubAccount } from "../data";
 import { siteProfile } from "@/lib/siteProfiles";
 
+// "How we use your information" wording for sites without a lead-gen profile whose
+// registered campaign is marketing, so the policy matches what the campaign describes.
+const PRIVACY_USE_OVERRIDES: Record<string, string> = {
+  deancapitalllc:
+    "We use your mobile number to send you marketing and promotional SMS messages you've agreed to receive from us, including offers and updates about our products and services.",
+};
+
 export default async function PrivacyPage({ params }: PageProps<"/site/[subdomain]/privacy">) {
   const { subdomain } = await params;
   const subAccount = await requireSiteSubAccount(subdomain);
@@ -31,7 +38,8 @@ export default async function PrivacyPage({ params }: PageProps<"/site/[subdomai
           {profile
             ? (profile.copy?.privacyUse ??
               `We use your contact details to respond to your request and to follow up with ${profile.offering}. If you separately agree to receive text messages, we use your mobile number to send you marketing and promotional SMS messages about ${profile.smsTopic}. Submitting the form does not require you to agree to text messages.`)
-            : "We use your phone number to send you SMS messages related to your account and our services, such as account notifications, updates, and other communications you've opted in to receive."}
+            : (PRIVACY_USE_OVERRIDES[subdomain] ??
+              "We use your phone number to send you SMS messages related to your account and our services, such as account notifications, updates, and other communications you've opted in to receive.")}
         </p>
 
         <h2 className="text-lg font-medium text-slate-900">Sharing your information</h2>
@@ -44,7 +52,7 @@ export default async function PrivacyPage({ params }: PageProps<"/site/[subdomai
         <h2 className="text-lg font-medium text-slate-900">Opting out</h2>
         <p>
           You can opt out of text messages at any time by replying STOP to any message you receive from us. You
-          can also reply HELP for assistance. Message and data rates may apply.
+          can also reply HELP for assistance. Message frequency varies. Message and data rates may apply.
         </p>
 
         <h2 className="text-lg font-medium text-slate-900">Data security</h2>
