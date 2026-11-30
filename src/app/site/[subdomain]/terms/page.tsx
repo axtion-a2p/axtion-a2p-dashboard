@@ -1,6 +1,13 @@
 import { requireSiteSubAccount } from "../data";
 import { siteProfile } from "@/lib/siteProfiles";
 
+// Sites without a lead-gen profile whose registered campaign is marketing: the terms say
+// what kind of messages subscribers receive, matching the campaign description.
+const MESSAGE_TYPES: Record<string, string> = {
+  deancapitalllc:
+    "Messages include marketing and promotional offers and updates about our products and services.",
+};
+
 export default async function TermsPage({ params }: PageProps<"/site/[subdomain]/terms">) {
   const { subdomain } = await params;
   const subAccount = await requireSiteSubAccount(subdomain);
@@ -26,6 +33,7 @@ export default async function TermsPage({ params }: PageProps<"/site/[subdomain]
         <h2 className="text-lg font-medium text-slate-900">SMS messaging program</h2>
         <p>
           By opting in to receive SMS text messages from {name}, you agree to these Terms of Service.
+          {MESSAGE_TYPES[subdomain] ? ` ${MESSAGE_TYPES[subdomain]}` : ""}
           {profile ? ` Text messaging is optional, and consent is not a condition of purchase${profile.consentSuffix}.` : ""} Message
           frequency may vary. Message and data rates may apply, depending on your mobile carrier and plan.
         </p>
