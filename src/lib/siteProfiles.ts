@@ -243,7 +243,73 @@ const ELECTRIVERA: LeadGenProfile = {
   },
 };
 
+const PREMIUM: LeadGenProfile = {
+  kind: "lead-gen",
+  cta: "Request an Estimate",
+  badge: "Maintenance & Restoration · Miami, FL",
+  headline: (name) => `Facility and property maintenance from ${name}`,
+  subtext: (name) =>
+    `${name} is a licensed Florida general contractor (CGC1527917) based in Miami. We handle facility maintenance, property maintenance, restoration and cleaning for homes and businesses. Tell us about your project and we'll follow up with an estimate.`,
+  about: (name) =>
+    `${name} is a licensed Florida general contractor (CGC1527917) based in Miami that provides facility maintenance, property maintenance, restoration and cleaning services for residential and commercial properties.`,
+  offering: "an estimate",
+  smsTopic: "our maintenance, restoration and cleaning services, including estimates, scheduling and service offers",
+  disclaimer: "",
+  optinNote: "",
+  consentSuffix: " or of receiving service",
+  termsNote:
+    "is not a contract and does not obligate you to purchase any service. Any estimate is provided to you separately, and work begins only once you approve it.",
+  faqs: (name) => [
+    {
+      q: `Who is ${name}?`,
+      a: `${name} is a Miami, Florida maintenance and restoration company and a licensed general contractor (CGC1527917). We have served homes and businesses in South Florida since 2017.`,
+    },
+    {
+      q: "What services do you offer?",
+      a: "Facility maintenance, property maintenance, restoration and repairs, general contracting and cleaning services, for both residential and commercial properties.",
+    },
+    {
+      q: "Does requesting an estimate commit me to anything?",
+      a: "No. Submitting the form is a request for an estimate. You decide whether to move forward, and no work begins until you approve it.",
+    },
+  ],
+  copy: {
+    steps: (name) => [
+      { title: "Tell us about your project", description: "Share your name, contact details and a short description through our secure form." },
+      { title: "We follow up", description: `A team member from ${name} contacts you to learn more and, if needed, schedule a site visit.` },
+      { title: "Get your estimate", description: "We send you an estimate for the work. You decide whether to move forward." },
+    ],
+    services: {
+      heading: "Our services",
+      items: [
+        { title: "Facility maintenance", description: "Scheduled and on-call maintenance for commercial and retail facilities, including emergency calls." },
+        { title: "Property maintenance", description: "Upkeep and repairs for residential and rental properties and the people who manage them." },
+        { title: "Restoration & repairs", description: "Repair and restoration work to bring damaged or worn spaces back to good condition." },
+        { title: "General contracting", description: "Licensed Florida general contractor (CGC1527917) for renovation and improvement projects." },
+        { title: "Cleaning services", description: "Cleaning for homes, offices and commercial spaces." },
+      ],
+      footnote: "Serving Miami and South Florida. Call us at (786) 925-0309, 9:00 am – 5:00 pm.",
+    },
+    closing: (name) => ({
+      heading: "Have a project in mind?",
+      text: `Request an estimate from ${name} in under a minute.`,
+    }),
+    formTitle: (name) => `Request an estimate from ${name}`,
+    formIntro: (name) =>
+      `${name} provides facility maintenance, property maintenance, restoration and cleaning services in Miami and South Florida. Share your details below and a team member will follow up about your project.`,
+    submitLabel: "Request my estimate",
+    successMessage: (name) =>
+      `Thank you — we've received your request and a team member from ${name} will contact you about your estimate. If you agreed to text messages, reply STOP at any time to opt out.`,
+    termsHeading: "Estimate requests",
+    termsBody: (name) =>
+      `${name} is a licensed Florida general contractor (CGC1527917) providing maintenance, restoration and cleaning services. Submitting our form is a request for an estimate; it is not a contract and does not obligate you to purchase any service. A team member will contact you at the email address or phone number you provide.`,
+    privacyUse:
+      "We use your contact details to respond to your request, schedule site visits and send you your estimate. If you separately agree to receive text messages, we use your mobile number to send you marketing and promotional SMS messages about our maintenance, restoration and cleaning services, including estimates, appointment reminders and service offers. Submitting the form does not require you to agree to text messages.",
+  },
+};
+
 const PROFILES: Record<string, LeadGenProfile> = {
+  premiummaintenancerestorationllc: PREMIUM,
   nexgencapllc: NEXGEN,
   axtionllc: AXTION,
   welovehousesllc: WELOVEHOUSES,
