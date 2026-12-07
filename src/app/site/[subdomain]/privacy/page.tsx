@@ -32,7 +32,7 @@ export default async function PrivacyPage({ params }: PageProps<"/site/[subdomai
         <h2 className="text-lg font-medium text-slate-900">Information we collect</h2>
         <p>
           {profile
-            ? `When you submit our form to request ${profile.offering}, we collect your name, email address, and mobile phone number. We may also collect information you share with us when we follow up with you.`
+            ? `When you submit our form to request ${profile.offering}, we collect your name, email address, and ${profile.consentForm ? "mobile phone number if you choose to provide it" : "mobile phone number"}. We may also collect information you share with us when we follow up with you.`
             : (PRIVACY_OVERRIDES[subdomain]?.collect ??
               "When you opt in to receive text messages, we collect your name and mobile phone number. We may also collect information you share with us in the course of using our services.")}
         </p>

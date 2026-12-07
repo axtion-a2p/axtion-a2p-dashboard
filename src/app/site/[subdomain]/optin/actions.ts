@@ -11,6 +11,10 @@ const schema = z.object({
   email: z.string().email("Enter a valid email address"),
   phone: z.string().min(7, "Enter a valid phone number"),
 });
+// For sites with their own consent boxes, where the phone number may be left blank.
+const optionalPhoneSchema = schema.extend({
+  phone: z.union([z.literal(""), z.string().min(7, "Enter a valid phone number")]),
+});
 
 export type OptInState = { error?: string; ok?: boolean };
 
@@ -20,7 +24,8 @@ export async function submitOptIn(
   _prev: OptInState,
   formData: FormData,
 ): Promise<OptInState> {
-  const parsed = schema.safeParse({
+  const consentForm = siteProfile(subdomain)?.consentForm;
+  const parsed = (consentForm ? optionalPhoneSchema : schema).safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone"),
@@ -33,7 +38,7 @@ export async function submitOptIn(
   // all; SMS opt-in is a separate, optional consent — a submission can exist
   // with zero categories accepted, matching "Consent is not a condition of
   // purchase" in the site's own Privacy Policy.
-  if (formData.get("agreeToTerms") !== "on") {
+  if (!consentForm && formData.get("agreeToTerms") !== "on") {
     return { error: "You must agree to the Privacy Policy and Terms of Service to continue." };
   }
 
@@ -45,10 +50,20 @@ export async function submitOptIn(
   );
   const acceptedCategories = categories.filter((c) => formData.get(OPT_IN_CATEGORY_FIELD_NAME(c)) === "on");
 
-  const consentText = [
-    `I have read and agree to ${subAccount.businessName}'s Privacy Policy and Terms of Service.`,
-    ...acceptedCategories.map((c) => optInDisclosureText(c, subAccount.businessName, siteProfile(subdomain)?.smsSubject)),
-  ].join(" ");
+  if (!parsed.data.phone && acceptedCategories.length > 0) {
+    return { error: "Add a mobile number to receive texts, or uncheck the text message boxes." };
+  }
+
+  const siteBoxes = consentForm?.boxes(subAccount.businessName);
+  const consentText = siteBoxes
+    ? [
+        ...siteBoxes.filter((box) => acceptedCategories.includes(box.category)).map((box) => box.statement),
+        "Consent is not a condition of purchase. Mobile opt-in information will not be sold or shared with third parties. See our Privacy Policy and SMS Terms.",
+      ].join(" ")
+    : [
+        `I have read and agree to ${subAccount.businessName}'s Privacy Policy and Terms of Service.`,
+        ...acceptedCategories.map((c) => optInDisclosureText(c, subAccount.businessName, siteProfile(subdomain)?.smsSubject)),
+      ].join(" ");
 
   await db.optInSubmission.create({
     data: {

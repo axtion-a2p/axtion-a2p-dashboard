@@ -24,6 +24,15 @@ export type LeadGenProfile = {
   smsTopic: string;
   /** Replaces "marketing and promotional messages" in the opt-in consent statement, e.g. "political campaign messages". */
   smsSubject?: string;
+  /**
+   * Exact consent wording for a form with its own SMS boxes. Setting this also makes the phone
+   * number optional and swaps the required Privacy/Terms box for a linked note under the boxes.
+   */
+  consentForm?: {
+    boxes: (businessName: string) => { category: OptInCategory; statement: string }[];
+    /** Added to the terms: what each kind of message is. */
+    messageTypes: string;
+  };
   /** Short caveat shown beside the main button and on the form, or "" for none. */
   disclaimer: string;
   /** Sentence appended to the intro on the form page (leading space included), or "". */
@@ -94,6 +103,20 @@ const AXTION: LeadGenProfile = {
   optinNote: "",
   consentSuffix: "",
   termsNote: "is not a purchase and does not commit you to anything.",
+  consentForm: {
+    boxes: (name) => [
+      {
+        category: "ACCOUNT",
+        statement: `I agree to receive text messages from ${name} about my demo call and account (e.g. scheduling, reminders, account updates). Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.`,
+      },
+      {
+        category: "MARKETING",
+        statement: `I agree to receive marketing and promotional text messages from ${name} (e.g. offers, product news). Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.`,
+      },
+    ],
+    messageTypes:
+      "The program has two separate consents: messages about your demo call and account (such as scheduling, reminders and account updates), and marketing and promotional messages (such as offers and product news).",
+  },
   faqs: (name) => [
     {
       q: `What is ${name}?`,
@@ -110,7 +133,7 @@ const AXTION: LeadGenProfile = {
   ],
   copy: {
     steps: (name) => [
-      { title: "Request a demo", description: "Share your name, email and mobile number through our short secure form." },
+      { title: "Request a demo", description: "Share your name and email, and a mobile number if you like, through our short secure form." },
       { title: "We reach out", description: `A team member from ${name} contacts you to schedule your demo call.` },
       { title: "See the platform", description: "On the call we walk through Axtion's inbox, AI follow-up, automations and pipeline, and answer your questions." },
     ],
@@ -140,7 +163,7 @@ const AXTION: LeadGenProfile = {
     termsBody: (name) =>
       `${name} provides Axtion, a communications CRM. Submitting our form is a request to schedule a demo call with ${name}; it is not a purchase and does not commit you to anything. A team member will contact you at the email address or phone number you provide to arrange the call.`,
     privacyUse:
-      "We use your contact details to respond to your request and to contact you to schedule your demo call. If you separately agree to receive text messages, we use your mobile number to send you marketing and promotional SMS messages about our products and services. Submitting the form does not require you to agree to text messages.",
+      "We use your contact details to respond to your request and to contact you to schedule your demo call. Providing a mobile number is optional. Depending on which boxes you separately check, we use it to send you SMS messages about your demo call and account (such as scheduling, reminders and account updates), marketing and promotional SMS messages (such as offers and product news), or both. Submitting the form does not require you to agree to text messages.",
   },
 };
 
@@ -326,5 +349,6 @@ export function siteOptInCategories(
   useCases: string[],
   program?: string | null,
 ): OptInCategory[] {
+  if (profile?.consentForm) return profile.consentForm.boxes("").map((box) => box.category);
   return profile ? ["MARKETING"] : optInCategoriesFor(useCases, program);
 }

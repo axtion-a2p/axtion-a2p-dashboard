@@ -34,6 +34,7 @@ export default async function TermsPage({ params }: PageProps<"/site/[subdomain]
         <p>
           By opting in to receive SMS text messages from {name}, you agree to these Terms of Service.
           {MESSAGE_TYPES[subdomain] ? ` ${MESSAGE_TYPES[subdomain]}` : ""}
+          {profile?.consentForm ? ` ${profile.consentForm.messageTypes}` : ""}
           {profile ? ` Text messaging is optional, and consent is not a condition of purchase${profile.consentSuffix}.` : ""} Message
           frequency may vary. Message and data rates may apply, depending on your mobile carrier and plan.
         </p>

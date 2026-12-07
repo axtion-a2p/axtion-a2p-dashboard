@@ -33,6 +33,7 @@ export default async function OptInPage({ params, searchParams }: PageProps<"/si
           categories={categories}
           program={programValue}
           smsSubject={profile?.smsSubject}
+          consentBoxes={profile?.consentForm?.boxes(name)}
           submitLabel={profile ? (profile.copy?.submitLabel ?? `Get ${profile.offering}`) : "Sign up"}
           successMessage={
             profile
