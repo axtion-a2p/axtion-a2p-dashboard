@@ -12,7 +12,7 @@ export function LeadGenHome({ name, profile }: { name: string; profile: LeadGenP
     ...profile.faqs(name),
     {
       q: "Will I receive text messages?",
-      a: `Only if you choose to. Text messaging is a separate, optional checkbox on the form. You can submit the form without agreeing to receive texts, and consent is not a condition of any purchase${profile.consentSuffix}.`,
+      a: `Only if you choose to. Text messaging ${profile.consentForm ? "has its own optional checkboxes" : "is a separate, optional checkbox"} on the form. You can submit the form without agreeing to receive texts, and consent is not a condition of any purchase${profile.consentSuffix}.`,
     },
     {
       q: "How do I stop receiving texts?",
